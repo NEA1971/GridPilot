@@ -1,0 +1,35 @@
+GridPilot ist ein klassischer Startbildschirm (Launcher) nach dem Vorbild von Nova Launcher – ohne Werbung, Tracking oder Google-Dienste.
+
+<b>Desktop und Dock</b>
+<ul>
+<li>Frei einstellbares Raster (2–12 Spalten × 2–12 Zeilen), bis zu 9 Seiten, Startseite wählbar</li>
+<li>Dock mit 0–9 Plätzen, Hintergrund optional</li>
+<li>Drag &amp; Drop: lange drücken und ziehen, Symbole tauschen, am Rand umblättern, Entfernen-Feld</li>
+<li>Ordner: App auf App ziehen, umbenennen, Apps auswählen, auflösen</li>
+<li>Optionaler Drawer-Button, frei verschiebbar wie eine App</li>
+</ul>
+
+<b>App-Drawer</b>
+<ul>
+<li>Eigene Spaltenzahl (hochkant und quer), Suche über alle Apps</li>
+<li>Reiter nach App-Kategorie oder benutzerdefiniert, umbenennen und ordnen per langem Drücken</li>
+<li>Drawer-Ordner (App auf App ziehen), wahlweise zuoberst</li>
+<li>Apps ausblenden (z. B. Lizenz- oder Premium-Freischalt-Apps) und wieder einblenden</li>
+</ul>
+
+<b>Widgets</b>
+<ul>
+<li>Alle Android-Widgets, per Drag &amp; Drop ablegen, Größe mit Anfassern ändern</li>
+<li>Eigenes Schalter-Widget: Taschenlampe, Drehung, Ton/Vibration/Lautlos, Helligkeit, Umschalten zwischen zwei Tastaturen; WLAN, Bluetooth, Internet und Standort öffnen das Android-Fenster</li>
+</ul>
+
+<b>Außerdem</b>
+<ul>
+<li>Hauptausrichtung: Handy hochkant, Tablet quer (automatisch); die andere Ausrichtung wird gedreht berechnet</li>
+<li>Sichern und Wiederherstellen in eine Datei Deiner Wahl, inklusive Widgets; nicht installierte Apps erscheinen als ausgegraute Platzhalter</li>
+<li>Sprachen: Deutsch und Englisch, in der App wählbar</li>
+</ul>
+
+Direktes Umschalten der Tastatur braucht eine einmalige Freigabe per adb:
+<tt>adb shell pm grant io.github.nea1971.gridpilot android.permission.WRITE_SECURE_SETTINGS</tt>
+Ohne Freigabe öffnet der Tastatur-Schalter die Tastaturauswahl von Android.

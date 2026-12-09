@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Standardtexte (Englisch). Deutsch steht in values-de/strings.xml -->
+<resources>
+    <string name="app_name" translatable="false">GridPilot</string>
+    <color name="ic_launcher_background">#1E3A5F</color>
+
+    <!-- Menüs -->
+    <string name="menu_all_apps">All apps</string>
+    <string name="menu_widgets">Widgets</string>
+    <string name="menu_new_folder">New folder</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_wallpaper">Wallpaper</string>
+    <string name="drawer_button">Drawer button</string>
+    <string name="drawer_button_label">Apps</string>
+
+    <!-- Aktionen -->
+    <string name="action_hide">Hide</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_remove_from_dock">Remove from dock</string>
+    <string name="action_remove_from_desktop">Remove from home screen</string>
+    <string name="action_remove_from_folder">Remove from folder</string>
+    <string name="action_app_info">App info</string>
+    <string name="action_uninstall">Uninstall</string>
+    <string name="action_add_to_desktop">Add to home screen</string>
+    <string name="action_add_to_dock">Add to dock</string>
+    <string name="action_resize">Resize</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_ungroup">Ungroup folder</string>
+    <string name="action_delete_folder">Remove folder</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_done">Done</string>
+    <string name="action_close">Close</string>
+    <string name="action_ok">OK</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Desktop, Drawer, Ordner -->
+    <string name="resize_hint">Resize: drag the handles</string>
+    <string name="search_apps">Search apps</string>
+    <string name="loading_apps">Loading apps …</string>
+    <string name="folder_default_name">Folder</string>
+    <string name="folder_empty">Empty folder – drag apps onto it</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_hint">Long-press a widget and drag it to the desired spot on the home screen.</string>
+    <string name="widgets_loading">Loading widgets …</string>
+    <string name="widgets_none">No widgets found.</string>
+    <string name="widgets_cells">%1$d × %2$d cells</string>
+    <string name="widget_tap_hint">Long-press and drag onto the home screen to place it</string>
+    <string name="widget_unavailable">Widget unavailable</string>
+    <string name="widget_default_label">Widget</string>
+
+    <!-- Meldungen -->
+    <string name="msg_cannot_start">%1$s cannot be started</string>
+    <string name="msg_no_space_desktop">No free space left on the home screen</string>
+    <string name="msg_placed_on_page">%1$s placed on page %2$d</string>
+    <string name="msg_dock_full">The dock is full</string>
+    <string name="msg_added_to_dock">%1$s added to the dock</string>
+    <string name="msg_spot_taken">This spot is already taken</string>
+    <string name="msg_not_enough_space">Not enough space there</string>
+    <string name="msg_widgets_not_in_dock">Widgets can\'t go into the dock</string>
+    <string name="msg_widget_there">There is a widget there</string>
+    <string name="msg_widget_failed">The widget could not be added</string>
+    <string name="msg_pages_raised">Number of pages increased so that all icons fit</string>
+    <string name="msg_default_now">GridPilot is now the default home screen</string>
+    <string name="msg_default_already">GridPilot is already the default home screen</string>
+    <string name="msg_wallpaper_unavailable">Wallpaper picker not available</string>
+    <string name="wallpaper_chooser">Choose wallpaper</string>
+
+    <!-- Einstellungen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_desktop">Home screen</string>
+    <string name="settings_columns">Columns</string>
+    <string name="settings_rows">Rows</string>
+    <string name="settings_pages">Pages</string>
+    <string name="settings_default_page">Start page</string>
+    <string name="settings_show_labels">Show labels</string>
+    <string name="settings_drawer">App drawer</string>
+    <string name="settings_drawer_alpha">Background opacity</string>
+    <string name="settings_drawer_button">Show drawer button</string>
+    <string name="settings_drawer_button_hint">The button can be dragged onto the home screen or dock like an app. Swiping up always opens the drawer.</string>
+    <string name="settings_manage_tabs">Manage drawer tabs</string>
+    <string name="settings_dock">Dock</string>
+    <string name="settings_dock_slots">Slots (0 = no dock)</string>
+    <string name="settings_dock_background">Show background</string>
+    <string name="settings_icons">Icons</string>
+    <string name="settings_icon_size">Icon size</string>
+    <string name="settings_general">General</string>
+    <string name="settings_set_default">Set as default home screen</string>
+    <string name="settings_change_wallpaper">Change wallpaper</string>
+    <string name="settings_version">GridPilot %1$s</string>
+
+    <!-- Drawer-Reiter -->
+    <string name="tabs_title">Drawer tabs</string>
+    <string name="tabs_hint">Each app is in exactly one tab. Apps without a tab of their own appear under „Other“.</string>
+    <string name="tabs_other">Other</string>
+    <string name="tabs_new">New tab</string>
+    <string name="tabs_new_name">New tab</string>
+    <string name="tabs_auto">Suggest automatically</string>
+    <string name="tabs_auto_title">Rebuild tabs?</string>
+    <string name="tabs_auto_text">All tabs are replaced by tabs based on the app categories. Your own tabs and assignments will be lost.</string>
+    <string name="tabs_app_count">%1$d apps</string>
+    <string name="tabs_apps">Apps</string>
+    <string name="tabs_name">Name</string>
+    <string name="tabs_select_apps">Apps in „%1$s“</string>
+    <string name="tabs_currently_in">currently in: %1$s</string>
+
+    <!-- Version e: Reiter-Modus, Reiter-Menü, App-Sprache -->
+    <string name="action_move_to_tab">Move to tab</string>
+    <string name="action_move_left">Move left</string>
+    <string name="action_move_right">Move right</string>
+    <string name="tabs_new_more">New tab…</string>
+    <string name="settings_tabs_mode">Drawer tabs</string>
+    <string name="tabs_mode_category">By category</string>
+    <string name="tabs_mode_custom">Custom</string>
+    <string name="settings_language">App language</string>
+    <string name="lang_system">System language</string>
+    <string name="lang_de" translatable="false">Deutsch</string>
+    <string name="lang_en" translatable="false">English</string>
+
+    <!-- Version 2026-12-08a: Drawer-Ordner, Ausblenden, Querformat -->
+    <string name="action_move_to_folder">Move to folder</string>
+    <string name="folder_new_more">New folder…</string>
+    <string name="action_unhide">Show</string>
+    <string name="hidden_title">Hidden apps</string>
+    <string name="hidden_none">No hidden apps.</string>
+    <string name="settings_columns_landscape">Columns (landscape)</string>
+    <string name="drag_to_desktop">To the home screen: hold briefly at the top, left or right edge</string>
+
+    <!-- Version 2026-12-08b -->
+    <string name="folder_select_apps">Select apps</string>
+    <string name="settings_folders_first">Show folders first</string>
+
+    <!-- Version 2026-12-08c: Schalter-Widget -->
+    <string name="toggle_widget_name">GridPilot toggles</string>
+    <string name="toggle_widget_desc">Torch, rotation, sound, brightness, Wi-Fi, Bluetooth, internet, location, keyboard</string>
+    <string name="toggle_flashlight">Torch</string>
+    <string name="toggle_rotation">Rotate</string>
+    <string name="toggle_sound">Sound</string>
+    <string name="toggle_vibrate">Vibrate</string>
+    <string name="toggle_silent">Silent</string>
+    <string name="toggle_brightness">Brightness</string>
+    <string name="toggle_brightness_auto">Auto</string>
+    <string name="toggle_wifi">Wi-Fi</string>
+    <string name="toggle_bluetooth">Bluetooth</string>
+    <string name="toggle_internet">Internet</string>
+    <string name="toggle_location">Location</string>
+    <string name="toggle_keyboard">Keyboard</string>
+    <string name="toggle_keyboard_a">Keyboard 1</string>
+    <string name="toggle_keyboard_b">Keyboard 2</string>
+    <string name="toggle_keyboard_setup">Choose the two keyboards in the widget setup</string>
+    <string name="toggle_keyboard_direct_ok">Direct switching is enabled.</string>
+    <string name="toggle_keyboard_direct_missing">Without a one-time permission, tapping opens the keyboard picker. For direct switching, run this once with the phone connected via USB:</string>
+    <string name="toggle_need_write_settings">Please allow GridPilot to modify system settings</string>
+    <string name="toggle_need_dnd">Please allow GridPilot access to Do Not Disturb</string>
+    <string name="toggle_no_torch">No torch found</string>
+    <string name="toggle_config_title">Set up toggles</string>
+    <string name="toggle_config_hint">Tick the toggles to show and order them with the arrows. Wi-Fi, Bluetooth, internet and location open the Android panel, because Android does not let apps switch them directly.</string>
+    <string name="action_setup">Set up</string>
+
+    <!-- Version 2026-12-08d: Sichern, Wiederherstellen, Platzhalter -->
+    <string name="settings_backup_section">Backup</string>
+    <string name="settings_backup">Back up</string>
+    <string name="settings_restore">Restore</string>
+    <string name="settings_backup_hint">Saves settings, home screen, dock, folders, drawer tabs, hidden apps and widgets to a file of your choice.</string>
+    <string name="restore_confirm_title">Replace everything?</string>
+    <string name="restore_confirm_text">Settings, home screen, dock, folders, drawer tabs and hidden apps are replaced by the backup. Widgets are added again one after another. Apps that are not installed appear greyed out.</string>
+    <string name="msg_backup_ok">Backup saved</string>
+    <string name="msg_backup_failed">Backup failed: %1$s</string>
+    <string name="msg_restore_ok">Backup restored</string>
+    <string name="msg_restore_failed">Restore failed: %1$s</string>
+    <string name="msg_restore_invalid">This is not a GridPilot backup</string>
+    <string name="action_open_store">Open in Play Store</string>
+
+    <!-- Version 2026-12-09a: Hauptausrichtung -->
+    <string name="settings_main_orientation">Main orientation</string>
+    <string name="orient_auto">Automatic</string>
+    <string name="orient_auto_tablet">tablet detected: landscape</string>
+    <string name="orient_auto_phone">phone detected: portrait</string>
+    <string name="orient_portrait">Portrait</string>
+    <string name="orient_landscape">Landscape</string>
+    <string name="settings_main_orientation_hint">Columns, rows and the arrangement apply to the main orientation; the other orientation is calculated rotated. This setting belongs to the device and is not restored from backups.</string>
+    <string name="settings_columns_portrait">Columns (portrait)</string>
+</resources>

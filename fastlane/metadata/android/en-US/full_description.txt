@@ -1,0 +1,35 @@
+GridPilot is a classic home screen launcher inspired by Nova Launcher – without ads, tracking or Google services.
+
+<b>Home screen and dock</b>
+<ul>
+<li>Freely definable grid (2–12 columns × 2–12 rows), up to 9 pages, start page selectable</li>
+<li>Dock with 0–9 slots, optional background</li>
+<li>Drag &amp; drop: long-press and drag, swap icons, flip pages at the screen edge, remove field</li>
+<li>Folders: drop an app onto another app, rename, select apps, ungroup</li>
+<li>Optional drawer button that can be placed like an app</li>
+</ul>
+
+<b>App drawer</b>
+<ul>
+<li>Own column count (portrait and landscape), search across all apps</li>
+<li>Tabs by app category or fully custom, rename and reorder with a long press</li>
+<li>Drawer folders (drag an app onto another app), optionally shown first</li>
+<li>Hide apps (e.g. license or premium unlocker apps) and show them again</li>
+</ul>
+
+<b>Widgets</b>
+<ul>
+<li>All Android widgets, drag them onto the home screen, resize with handles</li>
+<li>Built-in toggle widget: torch, rotation, sound/vibrate/silent, brightness, keyboard switch between two keyboards; Wi-Fi, Bluetooth, internet and location open the Android panel</li>
+</ul>
+
+<b>More</b>
+<ul>
+<li>Main orientation: phones use portrait, tablets landscape (automatic); the other orientation is calculated rotated</li>
+<li>Backup and restore to a file of your choice, including widgets; apps that are not installed appear as greyed-out placeholders</li>
+<li>Languages: English and German, selectable in the app</li>
+</ul>
+
+Direct keyboard switching needs a one-time permission via adb:
+<tt>adb shell pm grant io.github.nea1971.gridpilot android.permission.WRITE_SECURE_SETTINGS</tt>
+Without it, tapping the keyboard toggle opens the system keyboard picker.

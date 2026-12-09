@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menüs -->
+    <string name="menu_all_apps">Alle Apps</string>
+    <string name="menu_widgets">Widgets</string>
+    <string name="menu_new_folder">Neuer Ordner</string>
+    <string name="menu_settings">Einstellungen</string>
+    <string name="menu_wallpaper">Hintergrundbild</string>
+    <string name="drawer_button">Drawer-Button</string>
+    <string name="drawer_button_label">Apps</string>
+
+    <!-- Aktionen -->
+    <string name="action_hide">Ausblenden</string>
+    <string name="action_remove">Entfernen</string>
+    <string name="action_remove_from_dock">Aus dem Dock entfernen</string>
+    <string name="action_remove_from_desktop">Vom Desktop entfernen</string>
+    <string name="action_remove_from_folder">Aus dem Ordner entfernen</string>
+    <string name="action_app_info">App-Info</string>
+    <string name="action_uninstall">Deinstallieren</string>
+    <string name="action_add_to_desktop">Zum Desktop hinzufügen</string>
+    <string name="action_add_to_dock">Zum Dock hinzufügen</string>
+    <string name="action_resize">Größe ändern</string>
+    <string name="action_rename">Umbenennen</string>
+    <string name="action_ungroup">Ordner auflösen</string>
+    <string name="action_delete_folder">Ordner entfernen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_done">Fertig</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_ok">OK</string>
+    <string name="action_delete">Löschen</string>
+
+    <!-- Desktop, Drawer, Ordner -->
+    <string name="resize_hint">Größe ändern: Anfasser ziehen</string>
+    <string name="search_apps">Apps durchsuchen</string>
+    <string name="loading_apps">Lade Apps …</string>
+    <string name="folder_default_name">Ordner</string>
+    <string name="folder_empty">Leerer Ordner – Apps darauf ziehen</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_hint">Widget lange drücken und an die gewünschte Stelle auf dem Desktop ziehen.</string>
+    <string name="widgets_loading">Lade Widgets …</string>
+    <string name="widgets_none">Keine Widgets gefunden.</string>
+    <string name="widgets_cells">%1$d × %2$d Felder</string>
+    <string name="widget_tap_hint">Zum Ablegen lange drücken und auf den Desktop ziehen</string>
+    <string name="widget_unavailable">Widget nicht verfügbar</string>
+    <string name="widget_default_label">Widget</string>
+
+    <!-- Meldungen -->
+    <string name="msg_cannot_start">%1$s lässt sich nicht starten</string>
+    <string name="msg_no_space_desktop">Kein freier Platz mehr auf dem Desktop</string>
+    <string name="msg_placed_on_page">%1$s auf Seite %2$d abgelegt</string>
+    <string name="msg_dock_full">Das Dock ist voll</string>
+    <string name="msg_added_to_dock">%1$s ins Dock gelegt</string>
+    <string name="msg_spot_taken">Dieser Platz ist schon belegt</string>
+    <string name="msg_not_enough_space">Dort ist nicht genug Platz</string>
+    <string name="msg_widgets_not_in_dock">Widgets können nicht ins Dock</string>
+    <string name="msg_widget_there">Dort liegt ein Widget</string>
+    <string name="msg_widget_failed">Widget konnte nicht angelegt werden</string>
+    <string name="msg_pages_raised">Seitenzahl erhöht, damit alle Symbole Platz haben</string>
+    <string name="msg_default_now">GridPilot ist jetzt Standard-Startbildschirm</string>
+    <string name="msg_default_already">GridPilot ist bereits Standard-Startbildschirm</string>
+    <string name="msg_wallpaper_unavailable">Hintergrundbild-Auswahl nicht verfügbar</string>
+    <string name="wallpaper_chooser">Hintergrundbild wählen</string>
+
+    <!-- Einstellungen -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_desktop">Desktop</string>
+    <string name="settings_columns">Spalten</string>
+    <string name="settings_rows">Zeilen</string>
+    <string name="settings_pages">Seiten</string>
+    <string name="settings_default_page">Startseite</string>
+    <string name="settings_show_labels">Beschriftungen anzeigen</string>
+    <string name="settings_drawer">App-Drawer</string>
+    <string name="settings_drawer_alpha">Hintergrund-Deckkraft</string>
+    <string name="settings_drawer_button">Drawer-Button anzeigen</string>
+    <string name="settings_drawer_button_hint">Der Button lässt sich wie eine App auf Desktop oder Dock ziehen. Nach oben wischen öffnet den Drawer immer.</string>
+    <string name="settings_manage_tabs">Drawer-Reiter verwalten</string>
+    <string name="settings_dock">Dock</string>
+    <string name="settings_dock_slots">Plätze (0 = kein Dock)</string>
+    <string name="settings_dock_background">Hintergrund anzeigen</string>
+    <string name="settings_icons">Symbole</string>
+    <string name="settings_icon_size">Symbolgröße</string>
+    <string name="settings_general">Allgemein</string>
+    <string name="settings_set_default">Als Standard-Startbildschirm festlegen</string>
+    <string name="settings_change_wallpaper">Hintergrundbild ändern</string>
+    <string name="settings_version">GridPilot %1$s</string>
+
+    <!-- Drawer-Reiter -->
+    <string name="tabs_title">Drawer-Reiter</string>
+    <string name="tabs_hint">Jede App steht in genau einem Reiter. Apps ohne eigenen Reiter erscheinen unter „Sonstige“.</string>
+    <string name="tabs_other">Sonstige</string>
+    <string name="tabs_new">Neuer Reiter</string>
+    <string name="tabs_new_name">Neuer Reiter</string>
+    <string name="tabs_auto">Automatisch vorschlagen</string>
+    <string name="tabs_auto_title">Reiter neu aufbauen?</string>
+    <string name="tabs_auto_text">Alle Reiter werden durch Reiter nach App-Kategorie ersetzt. Eigene Reiter und Zuordnungen gehen dabei verloren.</string>
+    <string name="tabs_app_count">%1$d Apps</string>
+    <string name="tabs_apps">Apps</string>
+    <string name="tabs_name">Name</string>
+    <string name="tabs_select_apps">Apps in „%1$s“</string>
+    <string name="tabs_currently_in">bisher in: %1$s</string>
+
+    <!-- Version e: Reiter-Modus, Reiter-Menü, App-Sprache -->
+    <string name="action_move_to_tab">In Reiter verschieben</string>
+    <string name="action_move_left">Nach links verschieben</string>
+    <string name="action_move_right">Nach rechts verschieben</string>
+    <string name="tabs_new_more">Neuer Reiter…</string>
+    <string name="settings_tabs_mode">Drawer-Reiter</string>
+    <string name="tabs_mode_category">Nach Kategorie</string>
+    <string name="tabs_mode_custom">Benutzerdefiniert</string>
+    <string name="settings_language">App-Sprache</string>
+    <string name="lang_system">Systemsprache</string>
+
+    <!-- Version 2026-12-08a: Drawer-Ordner, Ausblenden, Querformat -->
+    <string name="action_move_to_folder">In Ordner verschieben</string>
+    <string name="folder_new_more">Neuer Ordner…</string>
+    <string name="action_unhide">Einblenden</string>
+    <string name="hidden_title">Ausgeblendete Apps</string>
+    <string name="hidden_none">Keine ausgeblendeten Apps.</string>
+    <string name="settings_columns_landscape">Spalten quer</string>
+    <string name="drag_to_desktop">Zum Desktop: oben, links oder rechts am Rand kurz halten</string>
+
+    <!-- Version 2026-12-08b -->
+    <string name="folder_select_apps">Apps auswählen</string>
+    <string name="settings_folders_first">Ordner zuoberst anzeigen</string>
+
+    <!-- Version 2026-12-08c: Schalter-Widget -->
+    <string name="toggle_widget_name">GridPilot-Schalter</string>
+    <string name="toggle_widget_desc">Taschenlampe, Drehung, Ton, Helligkeit, WLAN, Bluetooth, Internet, Standort, Tastatur</string>
+    <string name="toggle_flashlight">Lampe</string>
+    <string name="toggle_rotation">Drehen</string>
+    <string name="toggle_sound">Ton</string>
+    <string name="toggle_vibrate">Vibration</string>
+    <string name="toggle_silent">Lautlos</string>
+    <string name="toggle_brightness">Helligkeit</string>
+    <string name="toggle_brightness_auto">Auto</string>
+    <string name="toggle_wifi">WLAN</string>
+    <string name="toggle_bluetooth">Bluetooth</string>
+    <string name="toggle_internet">Internet</string>
+    <string name="toggle_location">Standort</string>
+    <string name="toggle_keyboard">Tastatur</string>
+    <string name="toggle_keyboard_a">Tastatur 1</string>
+    <string name="toggle_keyboard_b">Tastatur 2</string>
+    <string name="toggle_keyboard_setup">Bitte die beiden Tastaturen im Widget einrichten</string>
+    <string name="toggle_keyboard_direct_ok">Direktes Umschalten ist freigegeben.</string>
+    <string name="toggle_keyboard_direct_missing">Ohne einmalige Freigabe öffnet ein Tipp die Tastaturauswahl. Für direktes Umschalten einmal bei per USB angeschlossenem Handy ausführen:</string>
+    <string name="toggle_need_write_settings">Bitte „Systemeinstellungen ändern“ für GridPilot erlauben</string>
+    <string name="toggle_need_dnd">Bitte GridPilot den Zugriff auf „Bitte nicht stören“ erlauben</string>
+    <string name="toggle_no_torch">Keine Taschenlampe gefunden</string>
+    <string name="toggle_config_title">Schalter einrichten</string>
+    <string name="toggle_config_hint">Schalter ankreuzen und mit den Pfeilen ordnen. WLAN, Bluetooth, Internet und Standort öffnen das Android-Fenster, weil Android Apps diese nicht direkt schalten lässt.</string>
+    <string name="action_setup">Einrichten</string>
+
+    <!-- Version 2026-12-08d: Sichern, Wiederherstellen, Platzhalter -->
+    <string name="settings_backup_section">Sicherung</string>
+    <string name="settings_backup">Sichern</string>
+    <string name="settings_restore">Wiederherstellen</string>
+    <string name="settings_backup_hint">Speichert Einstellungen, Desktop, Dock, Ordner, Drawer-Reiter, ausgeblendete Apps und Widgets in eine Datei Deiner Wahl.</string>
+    <string name="restore_confirm_title">Alles ersetzen?</string>
+    <string name="restore_confirm_text">Einstellungen, Desktop, Dock, Ordner, Drawer-Reiter und ausgeblendete Apps werden durch die Sicherung ersetzt. Widgets werden nacheinander neu angelegt. Nicht installierte Apps erscheinen ausgegraut.</string>
+    <string name="msg_backup_ok">Sicherung gespeichert</string>
+    <string name="msg_backup_failed">Sichern fehlgeschlagen: %1$s</string>
+    <string name="msg_restore_ok">Sicherung wiederhergestellt</string>
+    <string name="msg_restore_failed">Wiederherstellen fehlgeschlagen: %1$s</string>
+    <string name="msg_restore_invalid">Das ist keine GridPilot-Sicherung</string>
+    <string name="action_open_store">Im Play Store öffnen</string>
+
+    <!-- Version 2026-12-09a: Hauptausrichtung -->
+    <string name="settings_main_orientation">Hauptausrichtung</string>
+    <string name="orient_auto">Automatisch</string>
+    <string name="orient_auto_tablet">Tablet erkannt: quer</string>
+    <string name="orient_auto_phone">Handy erkannt: hochkant</string>
+    <string name="orient_portrait">Hochkant</string>
+    <string name="orient_landscape">Quer</string>
+    <string name="settings_main_orientation_hint">Spalten, Zeilen und Anordnung gelten für die Hauptausrichtung; die andere Ausrichtung wird gedreht berechnet. Die Einstellung gehört zum Gerät und wird aus Sicherungen nicht übernommen.</string>
+    <string name="settings_columns_portrait">Spalten hochkant</string>
+</resources>

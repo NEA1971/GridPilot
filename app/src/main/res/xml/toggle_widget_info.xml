@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GridPilot-Schalter: Standardgröße 4 × 1, frei skalierbar, Einrichtung beim Ablegen -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="io.github.nea1971.gridpilot.widget.toggles.ToggleConfigActivity"
+    android:description="@string/toggle_widget_desc"
+    android:initialLayout="@layout/widget_toggles"
+    android:minWidth="40dp"
+    android:minHeight="40dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" />

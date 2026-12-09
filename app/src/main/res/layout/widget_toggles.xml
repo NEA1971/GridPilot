@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Schalter-Widget: Reihe von Knöpfen (werden im Code eingefügt) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/toggle_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/toggle_widget_bg"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:padding="4dp" />
