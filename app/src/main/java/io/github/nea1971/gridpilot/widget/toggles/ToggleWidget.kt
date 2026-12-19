@@ -22,19 +22,28 @@ private const val EXTRA_WIDGET = "io.github.nea1971.gridpilot.TOGGLE_WIDGET"
 class ToggleWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
-        appWidgetIds.forEach { update(context, appWidgetManager, it) }
+        appWidgetIds.forEach { update(context, appWidgetManager, it, force = true) }
     }
 
     override fun onAppWidgetOptionsChanged(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int, newOptions: Bundle?) {
-        update(context, appWidgetManager, appWidgetId)
+        update(context, appWidgetManager, appWidgetId, force = true)
     }
 
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
-        appWidgetIds.forEach { ToggleLogic.removeConfig(context, it) }
+        appWidgetIds.forEach {
+            ToggleLogic.removeConfig(context, it)
+            lastDrawn.remove(it)
+        }
     }
 
     companion object {
-        /** Alle Schalter-Widgets neu zeichnen (z. B. nach einem Tipp oder wenn GridPilot sichtbar wird). */
+        /** Zuletzt gezeichneter Zustand je Widget; unverändert → nicht neu zeichnen (spart Akku). */
+        private val lastDrawn = mutableMapOf<Int, String>()
+
+        /**
+         * Alle Schalter-Widgets aktualisieren (z. B. nach einem Tipp oder wenn GridPilot sichtbar wird).
+         * Gezeichnet wird nur, wenn sich ein Schalter geändert hat.
+         */
         fun updateAll(context: Context) {
             try {
                 val mgr = AppWidgetManager.getInstance(context)
@@ -44,11 +53,18 @@ class ToggleWidgetProvider : AppWidgetProvider() {
             }
         }
 
-        fun update(context: Context, mgr: AppWidgetManager, widgetId: Int) {
+        fun update(context: Context, mgr: AppWidgetManager, widgetId: Int, force: Boolean = false) {
+            val types = ToggleLogic.togglesFor(context, widgetId)
+            val states = types.map { ToggleLogic.state(context, it, widgetId) }
+            val signature = types.zip(states).joinToString("|") { (t, st) -> "${t.name}:${st.on}:${st.iconRes}:${st.label}" }
+            synchronized(lastDrawn) {
+                if (!force && lastDrawn[widgetId] == signature) return
+                lastDrawn[widgetId] = signature
+            }
             val root = RemoteViews(context.packageName, R.layout.widget_toggles)
             root.removeAllViews(R.id.toggle_container)
-            ToggleLogic.togglesFor(context, widgetId).forEachIndexed { i, type ->
-                val st = ToggleLogic.state(context, type, widgetId)
+            types.forEachIndexed { i, type ->
+                val st = states[i]
                 val item = RemoteViews(context.packageName, R.layout.widget_toggle_item)
                 item.setImageViewResource(R.id.toggle_icon, st.iconRes)
                 item.setInt(R.id.toggle_btn, "setBackgroundResource", if (st.on) R.drawable.toggle_bg_on else R.drawable.toggle_bg_off)

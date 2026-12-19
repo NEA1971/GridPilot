@@ -130,8 +130,9 @@ fun HomeScreen(vm: LauncherViewModel, showSheet: (SheetSpec) -> Unit) {
         ) {
             HorizontalPager(
                 state = pagerState,
-                // alle Seiten bleiben aktiv, damit ein gezogenes Symbol beim Umblättern nicht verloren geht
-                beyondViewportPageCount = MAX_PAGES,
+                // Nur beim Ziehen bleiben alle Seiten aktiv (damit ein gezogenes Symbol beim Umblättern
+                // nicht verloren geht); sonst ruhen unsichtbare Seiten samt Widgets, das spart Akku.
+                beyondViewportPageCount = if (drag.active) MAX_PAGES else 1,
                 key = { it },
                 modifier = Modifier
                     .weight(1f)

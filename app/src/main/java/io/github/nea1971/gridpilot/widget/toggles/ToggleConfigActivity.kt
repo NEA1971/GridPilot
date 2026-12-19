@@ -68,7 +68,7 @@ class ToggleConfigActivity : ComponentActivity() {
                     onCancel = { finish() },
                     onDone = { toggles, a, b ->
                         ToggleLogic.saveConfig(this, widgetId, toggles, a, b)
-                        ToggleWidgetProvider.update(this, AppWidgetManager.getInstance(this), widgetId)
+                        ToggleWidgetProvider.update(this, AppWidgetManager.getInstance(this), widgetId, force = true)
                         setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId))
                         finish()
                     },

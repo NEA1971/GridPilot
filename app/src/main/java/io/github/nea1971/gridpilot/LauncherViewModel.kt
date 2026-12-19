@@ -58,7 +58,9 @@ import io.github.nea1971.gridpilot.ui.currentAppLanguage
 import io.github.nea1971.gridpilot.ui.setAppLanguage
 import io.github.nea1971.gridpilot.widget.toggles.ToggleLogic
 import io.github.nea1971.gridpilot.widget.toggles.ToggleType
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.ui.graphics.asImageBitmap
 import kotlin.math.ceil
 
 /** Schnittstelle zur Activity für Dialoge, die ein Ergebnis zurückliefern (Widget anlegen). */
@@ -251,7 +253,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     }
 
     private var loadJob: Job? = null
-    private val callback = repo.registerCallback { removed, user -> onPackagesChanged(removed, user) }
+    private val callback = repo.registerCallback { pkgs, removed, user -> onPackagesChanged(pkgs, removed, user) }
 
     init {
         applyMainOrientation()
@@ -267,10 +269,22 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     // ---------------------------------------------------------------- Apps
 
-    fun reload() {
+    /** Alle Apps samt Symbolen neu laden. */
+    fun reload() = load(null)
+
+    /** Pakete, deren Änderung noch verarbeitet werden muss (null = alles neu laden). */
+    private var pendingPackages: MutableSet<String>? = mutableSetOf()
+    private var pendingJob: Job? = null
+
+    /**
+     * Lädt die App-Liste. Bei [changedPackages] != null werden nur deren Symbole neu gezeichnet,
+     * alle anderen aus der bisherigen Liste übernommen.
+     */
+    private fun load(changedPackages: Set<String>?) {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
-            val list = repo.loadApps()
+            val list = if (changedPackages == null || apps.isEmpty()) repo.loadApps()
+            else repo.loadApps(apps, changedPackages)
             apps = list
             appsByKey = list.associateBy { it.key }
             loading = false
@@ -283,27 +297,33 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                 tabsInitialized = true
             }
             resolvePlaceholders()
+            cleanupOrphans()
         }
     }
 
-    private fun onPackagesChanged(removedPackage: String?, user: UserHandle?) {
+    private fun onPackagesChanged(packages: Set<String>?, removedPackage: String?, user: UserHandle?) {
         if (removedPackage != null && user != null) {
+            // Widgets der deinstallierten App entfernen; App-Einträge räumt cleanupOrphans() auf
             val serial = repo.serialOf(user)
-            val (gone, rest) = placed.partition { it.packageName == removedPackage && it.userSerial == serial }
+            val (gone, rest) = placed.partition {
+                it.isWidget && it.packageName == removedPackage && it.userSerial == serial
+            }
             if (gone.isNotEmpty()) {
-                gone.filter { it.isWidget }.forEach { widgets.deleteId(it.widgetId) }
+                gone.forEach { widgets.deleteId(it.widgetId) }
                 savePlaced(rest)
             }
-            // Deinstallierte App auch aus Ordnern nehmen
-            val prefix = "$removedPackage/"
-            placed.filter { f -> f.isFolder && f.folderApps.any { it.startsWith(prefix) && it.endsWith("#$serial") } }
-                .forEach { f ->
-                    f.folderApps.filter { it.startsWith(prefix) && it.endsWith("#$serial") }
-                        .forEach { removeFromFolder(f.id, it) }
-                }
         }
-        reload()
-        if (widgetEntries != null) loadWidgetEntries()
+        // Mehrere Meldungen kurz hintereinander (z. B. bei App-Updates) zusammenfassen
+        val pend = pendingPackages
+        if (packages == null || pend == null) pendingPackages = null else pend += packages
+        pendingJob?.cancel()
+        pendingJob = viewModelScope.launch {
+            delay(800)
+            val changed = pendingPackages?.toSet()
+            pendingPackages = mutableSetOf()
+            load(changed)
+            if (widgetEntries != null) loadWidgetEntries()
+        }
     }
 
     private fun setupDefaultDock() {
@@ -673,6 +693,11 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         val idx = f.folderApps.indexOf(appKey)
         if (idx < 0) return
         val rest = f.folderApps.toMutableList().also { it.removeAt(idx) }
+        if (rest.isEmpty()) {
+            if (openFolderId == folderId) closeFolder()
+            savePlaced(placed.filterNot { it.id == folderId })
+            return
+        }
         val replacement = if (rest.size == 1) {
             if (openFolderId == folderId) closeFolder()
             f.copy(appKey = rest[0], folderApps = emptyList(), folderTitle = "")
@@ -975,8 +1000,118 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         placeholderEntries = buildPlaceholderEntries(map)
     }
 
-    /** Installierte App oder (falls nicht installiert, aber bekannt) ihr Platzhalter. */
-    fun entryFor(key: String): AppEntry? = appsByKey[key] ?: placeholderEntries[key]
+    /**
+     * Installierte App oder (falls nicht installiert, aber bekannt) ihr Platzhalter.
+     * Ist der Eintrag ganz unbekannt, kommt ein grauer Fragezeichen-Platzhalter,
+     * damit kein Feld unsichtbar belegt bleibt.
+     */
+    fun entryFor(key: String): AppEntry? =
+        appsByKey[key] ?: placeholderEntries[key] ?: unknownEntry(key)
+
+    private val unknownEntries = mutableMapOf<String, AppEntry>()
+
+    private fun isAppKey(key: String): Boolean =
+        key.isNotBlank() && !key.startsWith("gridpilot:") && !key.startsWith(WIDGET_KEY_PREFIX) && '/' in key
+
+    private fun unknownEntry(key: String): AppEntry? {
+        if (loading || !isAppKey(key)) return null
+        return unknownEntries.getOrPut(key) {
+            val pkg = key.substringBefore('/')
+            val cls = key.substringAfter('/').substringBefore('#')
+            AppEntry(
+                key = key,
+                label = pkg.substringAfterLast('.').ifBlank { "?" },
+                packageName = pkg,
+                component = android.content.ComponentName(pkg, cls),
+                user = android.os.Process.myUserHandle(),
+                userSerial = key.substringAfterLast('#').toLongOrNull() ?: 0L,
+                isMainUser = true,
+                icon = questionMarkIcon,
+                missing = true,
+            )
+        }
+    }
+
+    private val questionMarkIcon: androidx.compose.ui.graphics.ImageBitmap by lazy {
+        val size = 96
+        val bmp = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(bmp)
+        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+        paint.color = 0xFF9E9E9E.toInt()
+        c.drawCircle(size / 2f, size / 2f, size / 2f - 2f, paint)
+        paint.color = 0xFFFFFFFF.toInt()
+        paint.textSize = size * 0.62f
+        paint.textAlign = android.graphics.Paint.Align.CENTER
+        paint.isFakeBoldText = true
+        val y = size / 2f - (paint.descent() + paint.ascent()) / 2f
+        c.drawText("?", size / 2f, y, paint)
+        bmp.asImageBitmap()
+    }
+
+    /**
+     * Räumt Verweise auf Apps auf, die es nicht mehr gibt (Desktop, Dock, Ordner, Reiter, Ausgeblendet):
+     * Gibt es die App unter anderem Startpunkt noch, wird der Verweis umgestellt, sonst entfernt.
+     * Apps aus pausierten Arbeitsprofilen und Platzhalter aus einer Sicherung bleiben unangetastet.
+     */
+    private fun cleanupOrphans() {
+        if (apps.isEmpty()) return
+        val active = repo.activeSerials()
+        val refs = linkedSetOf<String>()
+        placed.forEach { p ->
+            if (p.isPlainApp) refs += p.appKey
+            if (p.isFolder) refs += p.folderApps
+        }
+        fun addTabs(t: TabsState?) {
+            if (t == null) return
+            refs += t.assign.keys
+            t.folders.forEach { refs += it.apps }
+        }
+        addTabs(tabs)
+        addTabs(tabStore.load(if (tabMode == TabMode.CATEGORY) TabMode.CUSTOM else TabMode.CATEGORY))
+        refs += hidden
+        val orphans = refs.filter { k ->
+            isAppKey(k) && !appsByKey.containsKey(k) && !placeholderInfos.containsKey(k) &&
+                (k.substringAfterLast('#').toLongOrNull() ?: return@filter false) in active
+        }
+        if (orphans.isEmpty()) return
+        for (k in orphans) {
+            val pkg = k.substringBefore('/')
+            val serial = k.substringAfterLast('#').toLongOrNull()
+            val match = apps.firstOrNull { it.packageName == pkg && it.userSerial == serial }
+            if (match != null) replaceAppKey(k, match.key) else removeAppKeyEverywhere(k)
+        }
+        unknownEntries.keys.removeAll { appsByKey.containsKey(it) }
+    }
+
+    /** Entfernt einen App-Schlüssel überall; Ordner mit nur noch einer App werden zu dieser App. */
+    private fun removeAppKeyEverywhere(key: String) {
+        val list = mutableListOf<Placed>()
+        for (p in placed) {
+            when {
+                p.isPlainApp && p.appKey == key -> Unit
+                p.isFolder && key in p.folderApps -> {
+                    val rest = p.folderApps - key
+                    when (rest.size) {
+                        0 -> Unit
+                        1 -> list += p.copy(appKey = rest[0], folderApps = emptyList(), folderTitle = "")
+                        else -> list += p.copy(folderApps = rest)
+                    }
+                    if (rest.size <= 1 && openFolderId == p.id) closeFolder()
+                }
+                else -> list += p
+            }
+        }
+        savePlaced(list)
+        fun strip(t: TabsState) = t.copy(assign = t.assign - key, folders = foldersWithout(t.folders, key))
+        saveTabs(strip(tabs))
+        if (tabs.folders.none { it.id == openDrawerFolderId }) openDrawerFolderId = null
+        val otherMode = if (tabMode == TabMode.CATEGORY) TabMode.CUSTOM else TabMode.CATEGORY
+        tabStore.load(otherMode)?.let { tabStore.save(otherMode, strip(it)) }
+        if (key in hidden) {
+            hidden = hidden - key
+            hiddenStore.save(hidden)
+        }
+    }
 
     /**
      * Platzhalter auflösen, sobald die App installiert ist: gleicher Schlüssel → nichts zu tun;
@@ -1002,13 +1137,13 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         savePlaced(placed.map { p ->
             when {
                 p.appKey == old -> p.copy(appKey = new)
-                p.isFolder && old in p.folderApps -> p.copy(folderApps = p.folderApps.map { if (it == old) new else it })
+                p.isFolder && old in p.folderApps -> p.copy(folderApps = p.folderApps.map { if (it == old) new else it }.distinct())
                 else -> p
             }
         })
         fun remap(t: TabsState) = t.copy(
             assign = t.assign.mapKeys { (k, _) -> if (k == old) new else k },
-            folders = t.folders.map { f -> f.copy(apps = f.apps.map { if (it == old) new else it }) },
+            folders = t.folders.map { f -> f.copy(apps = f.apps.map { if (it == old) new else it }.distinct()) },
         )
         saveTabs(remap(tabs))
         val otherMode = if (tabMode == TabMode.CATEGORY) TabMode.CUSTOM else TabMode.CATEGORY

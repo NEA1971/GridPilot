@@ -1,0 +1,2 @@
+- Weniger Akkuverbrauch: unsichtbare Desktop-Seiten samt Widgets ruhen; nur geänderte Apps werden neu geladen; das Schalter-Widget wird nur bei Änderungen neu gezeichnet.
+- Einträge für Apps, die es nicht mehr gibt, werden automatisch aufgeräumt (oder auf den neuen Startpunkt der App umgestellt); unbekannte Einträge erscheinen als graues Fragezeichen statt ein Feld unsichtbar zu belegen.

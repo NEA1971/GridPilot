@@ -31,8 +31,18 @@ class AppRepository(private val context: Context) {
 
     fun serialOf(user: UserHandle): Long = userManager.getSerialNumberForUser(user)
 
-    /** Lädt alle startbaren Apps aller Profile, alphabetisch sortiert (ohne GridPilot selbst). */
-    suspend fun loadApps(): List<AppEntry> = withContext(Dispatchers.Default) {
+    /**
+     * Lädt alle startbaren Apps aller Profile, alphabetisch sortiert (ohne GridPilot selbst).
+     * Mit [previous] und [changedPackages] werden die Symbole unveränderter Apps übernommen
+     * statt neu gezeichnet; [changedPackages] = null bedeutet: alles neu laden.
+     */
+    suspend fun loadApps(
+        previous: List<AppEntry> = emptyList(),
+        changedPackages: Set<String>? = null,
+    ): List<AppEntry> = withContext(Dispatchers.Default) {
+        val reuse: Map<String, AppEntry> =
+            if (changedPackages == null) emptyMap()
+            else previous.filter { it.packageName !in changedPackages }.associateBy { it.key }
         val me = Process.myUserHandle()
         val result = mutableListOf<AppEntry>()
         for (user in launcherApps.profiles) {
@@ -45,13 +55,14 @@ class AppRepository(private val context: Context) {
             for (info in activities) {
                 val comp = info.componentName
                 if (comp.packageName == context.packageName) continue
-                val icon: ImageBitmap = try {
+                val key = "${comp.flattenToString()}#$serial"
+                val icon: ImageBitmap = reuse[key]?.icon ?: try {
                     info.getBadgedIcon(0).toBitmap(iconPx, iconPx).asImageBitmap()
                 } catch (e: Exception) {
                     ImageBitmap(iconPx, iconPx)
                 }
                 result += AppEntry(
-                    key = "${comp.flattenToString()}#$serial",
+                    key = key,
                     label = info.label?.toString() ?: comp.packageName,
                     packageName = comp.packageName,
                     component = comp,
@@ -71,16 +82,38 @@ class AppRepository(private val context: Context) {
         result.sortedWith { a, b -> collator.compare(a.label, b.label) }
     }
 
-    /** Meldet Installationen, Updates und Deinstallationen. */
-    fun registerCallback(onChange: (removedPackage: String?, user: UserHandle?) -> Unit): LauncherApps.Callback {
+    /** Profilnummern der Profile, die gerade aktiv sind (pausierte Arbeitsprofile fehlen). */
+    fun activeSerials(): Set<Long> = launcherApps.profiles
+        .filter { u ->
+            try {
+                !userManager.isQuietModeEnabled(u) && userManager.isUserUnlocked(u)
+            } catch (e: Exception) {
+                false
+            }
+        }
+        .map { serialOf(it) }
+        .toSet()
+
+    /**
+     * Meldet Installationen, Updates und Deinstallationen.
+     * [onChange] bekommt die betroffenen Pakete (null = unbekannt, alles neu laden),
+     * das deinstallierte Paket (sonst null) und das Profil.
+     */
+    fun registerCallback(
+        onChange: (packages: Set<String>?, removedPackage: String?, user: UserHandle?) -> Unit,
+    ): LauncherApps.Callback {
+        fun set(vararg p: String?): Set<String>? = p.filterNotNull().toSet().ifEmpty { null }
         val cb = object : LauncherApps.Callback() {
-            override fun onPackageRemoved(packageName: String?, user: UserHandle?) = onChange(packageName, user)
-            override fun onPackageAdded(packageName: String?, user: UserHandle?) = onChange(null, user)
-            override fun onPackageChanged(packageName: String?, user: UserHandle?) = onChange(null, user)
+            override fun onPackageRemoved(packageName: String?, user: UserHandle?) =
+                onChange(set(packageName), packageName, user)
+            override fun onPackageAdded(packageName: String?, user: UserHandle?) =
+                onChange(set(packageName), null, user)
+            override fun onPackageChanged(packageName: String?, user: UserHandle?) =
+                onChange(set(packageName), null, user)
             override fun onPackagesAvailable(packageNames: Array<out String>?, user: UserHandle?, replacing: Boolean) =
-                onChange(null, user)
+                onChange(packageNames?.let { set(*it) }, null, user)
             override fun onPackagesUnavailable(packageNames: Array<out String>?, user: UserHandle?, replacing: Boolean) =
-                onChange(null, user)
+                onChange(packageNames?.let { set(*it) }, null, user)
         }
         launcherApps.registerCallback(cb, Handler(Looper.getMainLooper()))
         return cb

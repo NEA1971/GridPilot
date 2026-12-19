@@ -1,0 +1,2 @@
+- Lower battery use: hidden desktop pages and their widgets now rest; only changed apps are reloaded; the toggle widget is redrawn only when a switch changes.
+- Entries for apps that no longer exist are cleaned up automatically (or moved to the app's new entry point); unknown entries show as a grey question mark instead of blocking a cell invisibly.
