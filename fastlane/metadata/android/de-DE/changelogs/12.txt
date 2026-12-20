@@ -1,0 +1,1 @@
+- Benachrichtigungs-Plaketten auf Desktop, Dock und Ordnern (Zahl oder Punkt, in den Einstellungen wählbar; braucht Zugriff auf Benachrichtigungen).

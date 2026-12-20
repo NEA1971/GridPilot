@@ -111,6 +111,8 @@ class MainActivity : ComponentActivity(), WidgetUi {
         super.onResume()
         // Schalter-Widgets zeigen den aktuellen Zustand (z. B. WLAN, nachdem es im Fenster geändert wurde)
         ToggleWidgetProvider.updateAll(this)
+        // Zugriff auf Benachrichtigungen kann sich in den Android-Einstellungen geändert haben
+        vm.refreshBadgeAccess()
     }
 
     @Deprecated("Ergebnisse der Widget-Dialoge")

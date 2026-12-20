@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -84,6 +87,10 @@ fun AppCell(
     folderApps: List<AppEntry>? = null,
     /** Abweichende Beschriftung (z. B. Ordnername). */
     label: String? = null,
+    /** Anzahl der Benachrichtigungen (0 = keine Plakette). */
+    badge: Int = 0,
+    /** Plakette: 1 = Zahl, 2 = Punkt, sonst keine. */
+    badgeMode: Int = 0,
 ) {
     Column(
         modifier = modifier
@@ -93,7 +100,12 @@ fun AppCell(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        if (folderApps != null) FolderIcon(folderApps, iconSize) else AppIcon(app, iconSize)
+        Box {
+            if (folderApps != null) FolderIcon(folderApps, iconSize) else AppIcon(app, iconSize)
+            if (badge > 0 && (badgeMode == 1 || badgeMode == 2)) {
+                Badge(badge, badgeMode == 2, iconSize, Modifier.align(Alignment.TopEnd))
+            }
+        }
         if (showLabel) {
             Text(
                 text = label ?: app?.label ?: stringResource(R.string.drawer_button_label),
@@ -105,6 +117,44 @@ fun AppCell(
                     .padding(top = 3.dp, start = 2.dp, end = 2.dp),
             )
         }
+    }
+}
+
+/** Benachrichtigungs-Plakette: roter Kreis mit Zahl (ab 100 „99+“) oder nur ein roter Punkt. */
+@Composable
+fun Badge(count: Int, dotOnly: Boolean, iconSize: Dp, modifier: Modifier = Modifier) {
+    val red = Color(0xFFE53935)
+    if (dotOnly) {
+        val d = (iconSize.value * 0.26f).coerceIn(9f, 16f).dp
+        Box(
+            modifier
+                .offset(x = d / 4, y = -d / 4)
+                .size(d)
+                .background(Color.White, CircleShape)
+                .padding(1.5.dp)
+                .background(red, CircleShape)
+        )
+        return
+    }
+    val h = (iconSize.value * 0.36f).coerceIn(15f, 24f)
+    Box(
+        modifier
+            .offset(x = (h * 0.3f).dp, y = (-h * 0.3f).dp)
+            .defaultMinSize(minWidth = h.dp, minHeight = h.dp)
+            .background(Color.White, CircleShape)
+            .padding(1.5.dp)
+            .background(red, CircleShape)
+            .padding(horizontal = 3.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = if (count > 99) "99+" else count.toString(),
+            color = Color.White,
+            fontSize = (h * 0.55f).sp,
+            lineHeight = (h * 0.6f).sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+        )
     }
 }
 

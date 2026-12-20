@@ -175,4 +175,12 @@
     <string name="orient_landscape">Quer</string>
     <string name="settings_main_orientation_hint">Spalten, Zeilen und Anordnung gelten für die Hauptausrichtung; die andere Ausrichtung wird gedreht berechnet. Die Einstellung gehört zum Gerät und wird aus Sicherungen nicht übernommen.</string>
     <string name="settings_columns_portrait">Spalten hochkant</string>
+    <string name="settings_badges">Benachrichtigungs-Plaketten</string>
+    <string name="badge_off">Aus</string>
+    <string name="badge_number">Zahl</string>
+    <string name="badge_dot">Punkt</string>
+    <string name="badge_access_missing">Für die Plaketten braucht GridPilot Zugriff auf Benachrichtigungen. Gelesen wird nur die Anzahl je App, keine Inhalte.</string>
+    <string name="badge_access_grant">Zugriff erlauben</string>
+    <string name="badge_access_ok">Zugriff auf Benachrichtigungen ist erlaubt.</string>
+    <string name="badge_service_label">GridPilot-Plaketten</string>
 </resources>

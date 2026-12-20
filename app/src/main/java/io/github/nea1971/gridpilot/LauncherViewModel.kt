@@ -269,6 +269,33 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     // ---------------------------------------------------------------- Apps
 
+    // ---------------------------------------------------------------- Benachrichtigungs-Plaketten
+
+    /** Ist der Zugriff auf Benachrichtigungen erlaubt? (wird in onResume aktualisiert) */
+    var badgeAccess by mutableStateOf(io.github.nea1971.gridpilot.notify.BadgeState.hasAccess(application))
+
+    fun refreshBadgeAccess() {
+        val ctx = getApplication<Application>()
+        val now = io.github.nea1971.gridpilot.notify.BadgeState.hasAccess(ctx)
+        if (now != badgeAccess || now) io.github.nea1971.gridpilot.notify.BadgeState.rebind(ctx)
+        badgeAccess = now
+    }
+
+    /** Zahl für die Plakette eines Desktop-/Dock-Eintrags (Ordner: Summe seiner Apps); 0 = keine. */
+    fun badgeFor(p: Placed): Int {
+        if (settings.badgeMode == 0 || !badgeAccess) return 0
+        return when {
+            p.isFolder -> p.folderApps.sumOf { io.github.nea1971.gridpilot.notify.BadgeState.countFor(it) }
+            p.isPlainApp -> io.github.nea1971.gridpilot.notify.BadgeState.countFor(p.appKey)
+            else -> 0
+        }
+    }
+
+    /** Zahl für die Plakette einer App (z. B. im geöffneten Ordner); 0 = keine. */
+    fun badgeForApp(appKey: String): Int =
+        if (settings.badgeMode == 0 || !badgeAccess) 0
+        else io.github.nea1971.gridpilot.notify.BadgeState.countFor(appKey)
+
     /** Alle Apps samt Symbolen neu laden. */
     fun reload() = load(null)
 

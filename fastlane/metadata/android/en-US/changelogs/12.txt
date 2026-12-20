@@ -1,0 +1,1 @@
+- Notification badges on desktop, dock and folders (number or dot, selectable in the settings; needs access to notifications).

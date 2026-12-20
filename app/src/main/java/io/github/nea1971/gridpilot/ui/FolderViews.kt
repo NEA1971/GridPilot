@@ -181,6 +181,8 @@ fun FolderPopup(vm: LauncherViewModel, showSheet: (SheetSpec) -> Unit) {
                                             iconSize = s.iconSizeDp.dp,
                                             showLabel = true,
                                             labelColor = MaterialTheme.colorScheme.onSurface,
+                                            badge = vm.badgeForApp(app.key),
+                                            badgeMode = s.badgeMode,
                                             modifier = Modifier.launcherItem(
                                                 vm = vm,
                                                 gestureKey = "${f.id}:${app.key}",

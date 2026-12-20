@@ -181,4 +181,12 @@
     <string name="orient_landscape">Landscape</string>
     <string name="settings_main_orientation_hint">Columns, rows and the arrangement apply to the main orientation; the other orientation is calculated rotated. This setting belongs to the device and is not restored from backups.</string>
     <string name="settings_columns_portrait">Columns (portrait)</string>
+    <string name="settings_badges">Notification badges</string>
+    <string name="badge_off">Off</string>
+    <string name="badge_number">Number</string>
+    <string name="badge_dot">Dot</string>
+    <string name="badge_access_missing">GridPilot needs access to notifications to show badges. Only the number of notifications per app is read, no content.</string>
+    <string name="badge_access_grant">Allow access</string>
+    <string name="badge_access_ok">Access to notifications is allowed.</string>
+    <string name="badge_service_label">GridPilot badges</string>
 </resources>

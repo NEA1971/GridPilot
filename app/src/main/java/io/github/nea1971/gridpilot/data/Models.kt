@@ -102,6 +102,8 @@ data class GridSettings(
     val drawerColumnsLandscape: Int = 8,
     /** Drawer: Ordner vor den Apps anzeigen. */
     val drawerFoldersFirst: Boolean = false,
+    /** Benachrichtigungs-Plaketten: 0 = aus, 1 = Zahl, 2 = Punkt. */
+    val badgeMode: Int = 0,
 ) {
     fun normalized(): GridSettings {
         val pages = desktopPages.coerceIn(1, MAX_PAGES)
@@ -115,6 +117,7 @@ data class GridSettings(
             drawerAlpha = drawerAlpha.coerceIn(0f, 1f),
             dockSlots = dockSlots.coerceIn(0, 9),
             iconSizeDp = iconSizeDp.coerceIn(32, 80),
+            badgeMode = badgeMode.coerceIn(0, 2),
         )
     }
 }

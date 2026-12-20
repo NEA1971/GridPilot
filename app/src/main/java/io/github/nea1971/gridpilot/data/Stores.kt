@@ -25,6 +25,7 @@ class SettingsStore(context: Context) {
             showDrawerButton = prefs.getBoolean("showDrawerButton", d.showDrawerButton),
             drawerColumnsLandscape = prefs.getInt("drawerColumnsLandscape", d.drawerColumnsLandscape),
             drawerFoldersFirst = prefs.getBoolean("drawerFoldersFirst", d.drawerFoldersFirst),
+            badgeMode = prefs.getInt("badgeMode", d.badgeMode),
         ).normalized()
     }
 
@@ -44,6 +45,7 @@ class SettingsStore(context: Context) {
             .putBoolean("showDrawerButton", s.showDrawerButton)
             .putInt("drawerColumnsLandscape", s.drawerColumnsLandscape)
             .putBoolean("drawerFoldersFirst", s.drawerFoldersFirst)
+            .putInt("badgeMode", s.badgeMode)
             .apply()
     }
 }

@@ -297,6 +297,8 @@ private fun PlacedCell(
         dimmed = beingDragged,
         folderApps = folderApps,
         label = if (p.isFolder) vm.folderName(p) else null,
+        badge = vm.badgeFor(p),
+        badgeMode = vm.settings.badgeMode,
         modifier = Modifier.launcherItem(
             vm = vm,
             gestureKey = p.id,

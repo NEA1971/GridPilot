@@ -203,6 +203,34 @@ fun SettingsScreen(vm: LauncherViewModel) {
                     range = 32f..80f,
                 ) { applySettings(s.copy(iconSizeDp = it.roundToInt())) }
 
+                SectionTitle(stringResource(R.string.settings_badges))
+                fun chooseBadge(mode: Int) {
+                    applySettings(s.copy(badgeMode = mode))
+                    if (mode != 0 && !vm.badgeAccess) io.github.nea1971.gridpilot.notify.BadgeState.openAccessSettings(context)
+                }
+                RadioRow(stringResource(R.string.badge_off), s.badgeMode == 0) { chooseBadge(0) }
+                RadioRow(stringResource(R.string.badge_number), s.badgeMode == 1) { chooseBadge(1) }
+                RadioRow(stringResource(R.string.badge_dot), s.badgeMode == 2) { chooseBadge(2) }
+                if (vm.badgeAccess) {
+                    Text(
+                        stringResource(R.string.badge_access_ok),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                } else {
+                    Text(
+                        stringResource(R.string.badge_access_missing),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                    OutlinedButton(
+                        onClick = { io.github.nea1971.gridpilot.notify.BadgeState.openAccessSettings(context) },
+                        modifier = Modifier.padding(top = 4.dp),
+                    ) { Text(stringResource(R.string.badge_access_grant)) }
+                }
+
                 SectionTitle(stringResource(R.string.settings_backup_section))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedButton(
