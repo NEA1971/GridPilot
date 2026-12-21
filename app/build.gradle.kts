@@ -12,8 +12,22 @@ android {
         applicationId = "io.github.nea1971.gridpilot"
         minSdk = 29
         targetSdk = 35
-        versionCode = 12
-        versionName = "0.9.2"
+        versionCode = 13
+        versionName = "0.9.3"
+    }
+
+    // Zwei Ausgaben: "standard" mit Benachrichtigungs-Plaketten, "lite" ohne
+    // (ohne Zugriff auf Benachrichtigungen, damit Play Protect die Installation nicht sperrt)
+    flavorDimensions += "edition"
+    productFlavors {
+        create("standard") {
+            dimension = "edition"
+            buildConfigField("boolean", "BADGES", "true")
+        }
+        create("lite") {
+            dimension = "edition"
+            buildConfigField("boolean", "BADGES", "false")
+        }
     }
 
     buildTypes {

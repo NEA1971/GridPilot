@@ -1,0 +1,2 @@
+- New lite edition without notification badges (for phones where Play Protect blocks notification access).
+- Update check against the GitHub releases (once a day, can be switched off, plus "Check now").

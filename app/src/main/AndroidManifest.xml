@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Deinstallieren-Dialog aus dem Launcher heraus öffnen -->
+    <!-- Update-Prüfung über GitHub -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
     <!-- Schalter-Widget: Drehung/Helligkeit, Lautlos, Tastatur (per adb freizugeben), WLAN-Zustand -->
@@ -108,16 +110,6 @@
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-        <!-- Benachrichtigungs-Plaketten: liest nur die Anzahl der Benachrichtigungen je App -->
-        <service
-            android:name=".notify.BadgeService"
-            android:exported="true"
-            android:label="@string/badge_service_label"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
-            <intent-filter>
-                <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-        </service>
 
     </application>
 </manifest>

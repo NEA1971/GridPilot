@@ -113,6 +113,7 @@ class MainActivity : ComponentActivity(), WidgetUi {
         ToggleWidgetProvider.updateAll(this)
         // Zugriff auf Benachrichtigungen kann sich in den Android-Einstellungen geändert haben
         vm.refreshBadgeAccess()
+        vm.autoCheckUpdate()
     }
 
     @Deprecated("Ergebnisse der Widget-Dialoge")
@@ -255,4 +256,5 @@ private fun LauncherRoot(vm: LauncherViewModel) {
             )
         }
     }
+    io.github.nea1971.gridpilot.update.UpdateDialog()
 }

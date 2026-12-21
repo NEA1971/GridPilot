@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GridPilot – APK bauen und (falls ein Handy per USB verbunden ist) installieren
+# GridPilot – APKs (Standard und Lite) bauen und (falls ein Handy per USB verbunden ist) installieren
 set -euo pipefail
 
 cd "$(dirname "$(readlink -f "$0")")"
@@ -29,26 +29,35 @@ chmod +x gradlew
 echo "== APK bauen (beim ersten Mal werden ca. 1 GB Bausteine geladen, das dauert) =="
 ./gradlew --no-daemon assembleDebug
 
-APK="app/build/outputs/apk/debug/app-debug.apk"
-OUT="$PROJ.apk"
+# Zwei Ausgaben: Standard (mit Benachrichtigungs-Plaketten) und Lite (ohne)
+VER="$(grep -m1 'versionName' app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')"
+APK="app/build/outputs/apk/standard/debug/app-standard-debug.apk"
+APK_LITE="app/build/outputs/apk/lite/debug/app-lite-debug.apk"
+OUT="GridPilot-$VER.apk"
+OUT_LITE="GridPilot-$VER-lite.apk"
 cp "$APK" "$OUT"
-echo "APK fertig: $PWD/$OUT"
+cp "$APK_LITE" "$OUT_LITE"
+echo "APKs fertig (diese beiden an das GitHub-Release hängen):"
+echo "  $PWD/$OUT"
+echo "  $PWD/$OUT_LITE"
 
-# Optional: Kopie der APK in einen Ordner (z. B. einen synchronisierten Cloud-Ordner)
+# Optional: Kopie der APKs in einen Ordner (z. B. einen synchronisierten Cloud-Ordner)
 #   GRIDPILOT_COPY_DIR=/pfad/zum/ordner ./build.sh
 if [ -n "${GRIDPILOT_COPY_DIR:-}" ] && [ -d "$GRIDPILOT_COPY_DIR" ]; then
-    if [ -e "$GRIDPILOT_COPY_DIR/$OUT" ]; then
-        echo "In $GRIDPILOT_COPY_DIR liegt schon $OUT – nicht überschrieben."
-    else
-        cp "$OUT" "$GRIDPILOT_COPY_DIR/$OUT"
-        echo "Kopie abgelegt: $GRIDPILOT_COPY_DIR/$OUT"
-    fi
+    for f in "$OUT" "$OUT_LITE"; do
+        if [ -e "$GRIDPILOT_COPY_DIR/$f" ]; then
+            echo "In $GRIDPILOT_COPY_DIR liegt schon $f – nicht überschrieben."
+        else
+            cp "$f" "$GRIDPILOT_COPY_DIR/$f"
+            echo "Kopie abgelegt: $GRIDPILOT_COPY_DIR/$f"
+        fi
+    done
 fi
 
 ADB="$ANDROID_HOME/platform-tools/adb"
 STATE="$("$ADB" get-state 2>/dev/null || true)"
 if [ "$STATE" = "device" ]; then
-    echo "== Handy gefunden – installiere =="
+    echo "== Handy gefunden – installiere die Standard-Ausgabe =="
     "$ADB" install -r "$APK"
     echo "Installiert."
 else

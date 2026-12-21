@@ -203,6 +203,7 @@ fun SettingsScreen(vm: LauncherViewModel) {
                     range = 32f..80f,
                 ) { applySettings(s.copy(iconSizeDp = it.roundToInt())) }
 
+                if (BuildConfig.BADGES) {
                 SectionTitle(stringResource(R.string.settings_badges))
                 fun chooseBadge(mode: Int) {
                     applySettings(s.copy(badgeMode = mode))
@@ -229,6 +230,7 @@ fun SettingsScreen(vm: LauncherViewModel) {
                         onClick = { io.github.nea1971.gridpilot.notify.BadgeState.openAccessSettings(context) },
                         modifier = Modifier.padding(top = 4.dp),
                     ) { Text(stringResource(R.string.badge_access_grant)) }
+                }
                 }
 
                 SectionTitle(stringResource(R.string.settings_backup_section))
@@ -294,8 +296,21 @@ fun SettingsScreen(vm: LauncherViewModel) {
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text(stringResource(R.string.settings_change_wallpaper)) }
 
+                SectionTitle(stringResource(R.string.settings_updates))
+                var autoUpdate by remember { mutableStateOf(io.github.nea1971.gridpilot.update.UpdateChecker.isAuto(context)) }
+                SwitchRow(stringResource(R.string.update_auto), autoUpdate) {
+                    autoUpdate = it
+                    io.github.nea1971.gridpilot.update.UpdateChecker.setAuto(context, it)
+                }
+                OutlinedButton(
+                    onClick = { vm.checkUpdateNow { msg -> context.toast(msg) } },
+                    enabled = !io.github.nea1971.gridpilot.update.UpdateChecker.running,
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text(stringResource(R.string.update_check_now)) }
+
                 Text(
-                    stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
+                    stringResource(R.string.settings_version, BuildConfig.VERSION_NAME) + " · " +
+                        stringResource(if (BuildConfig.BADGES) R.string.edition_standard else R.string.edition_lite),
                     style = MaterialTheme.typography.bodySmall,
                     textAlign = TextAlign.Center,
                     modifier = Modifier

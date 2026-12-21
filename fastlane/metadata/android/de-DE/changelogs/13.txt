@@ -1,0 +1,2 @@
+- Neue Lite-Ausgabe ohne Benachrichtigungs-Plaketten (für Handys, auf denen Play Protect den Zugriff auf Benachrichtigungen sperrt).
+- Update-Prüfung über die GitHub-Releases (einmal täglich, abschaltbar, dazu „Jetzt prüfen“).

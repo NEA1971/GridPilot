@@ -189,4 +189,16 @@
     <string name="badge_access_grant">Allow access</string>
     <string name="badge_access_ok">Access to notifications is allowed.</string>
     <string name="badge_service_label">GridPilot badges</string>
+    <string name="settings_updates">Updates</string>
+    <string name="update_auto">Check for updates automatically</string>
+    <string name="update_check_now">Check now</string>
+    <string name="update_failed">Update check failed. Is there an internet connection?</string>
+    <string name="update_none">GridPilot is up to date (%1$s).</string>
+    <string name="update_title">Update available: %1$s</string>
+    <string name="update_text">Installed: %1$s (%2$s).\n\nOn the download page, get the file %3$s.</string>
+    <string name="update_open">Download page</string>
+    <string name="update_skip">Skip</string>
+    <string name="update_later">Later</string>
+    <string name="edition_standard">Standard</string>
+    <string name="edition_lite">Lite</string>
 </resources>
