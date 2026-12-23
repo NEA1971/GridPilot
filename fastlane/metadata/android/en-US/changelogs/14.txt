@@ -1,0 +1,1 @@
+- GridPilot now appears in the app drawer; tapping it opens the GridPilot settings. It can also be placed on the desktop, in the dock and in folders.

@@ -32,7 +32,8 @@ class AppRepository(private val context: Context) {
     fun serialOf(user: UserHandle): Long = userManager.getSerialNumberForUser(user)
 
     /**
-     * Lädt alle startbaren Apps aller Profile, alphabetisch sortiert (ohne GridPilot selbst).
+     * Lädt alle startbaren Apps aller Profile, alphabetisch sortiert. GridPilot selbst ist
+     * dabei (öffnet beim Antippen die Einstellungen), aber nur aus dem eigenen Profil.
      * Mit [previous] und [changedPackages] werden die Symbole unveränderter Apps übernommen
      * statt neu gezeichnet; [changedPackages] = null bedeutet: alles neu laden.
      */
@@ -54,7 +55,7 @@ class AppRepository(private val context: Context) {
             }
             for (info in activities) {
                 val comp = info.componentName
-                if (comp.packageName == context.packageName) continue
+                if (comp.packageName == context.packageName && user != me) continue
                 val key = "${comp.flattenToString()}#$serial"
                 val icon: ImageBitmap = reuse[key]?.icon ?: try {
                     info.getBadgedIcon(0).toBitmap(iconPx, iconPx).asImageBitmap()

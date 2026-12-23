@@ -358,7 +358,7 @@ private fun drawerMenu(
     }
     actions += SheetAction(context.getString(R.string.action_hide)) { vm.hideApp(app) }
     actions += SheetAction(context.getString(R.string.action_app_info)) { vm.openAppInfo(app) }
-    actions += SheetAction(context.getString(R.string.action_uninstall)) { vm.uninstall(app) }
+    if (!vm.isSelf(app)) actions += SheetAction(context.getString(R.string.action_uninstall)) { vm.uninstall(app) }
     return SheetSpec(app.label, actions)
 }
 

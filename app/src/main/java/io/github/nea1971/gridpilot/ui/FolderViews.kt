@@ -212,10 +212,10 @@ private fun folderAppMenu(vm: LauncherViewModel, f: Placed, app: AppEntry, conte
     actions = if (app.missing) listOf(
         SheetAction(context.getString(R.string.action_open_store)) { vm.launch(app) },
         SheetAction(context.getString(R.string.action_remove_from_folder)) { vm.removeFromFolder(f.id, app.key) },
-    ) else listOf(
+    ) else listOfNotNull(
         SheetAction(context.getString(R.string.action_remove_from_folder)) { vm.removeFromFolder(f.id, app.key) },
         SheetAction(context.getString(R.string.action_app_info)) { vm.openAppInfo(app) },
-        SheetAction(context.getString(R.string.action_uninstall)) { vm.uninstall(app) },
+        SheetAction(context.getString(R.string.action_uninstall)) { vm.uninstall(app) }.takeUnless { vm.isSelf(app) },
     ),
 )
 
@@ -323,12 +323,12 @@ private fun drawerFolderAppMenu(vm: LauncherViewModel, folderId: Long, app: AppE
     actions = if (app.missing) listOf(
         SheetAction(context.getString(R.string.action_open_store)) { vm.launch(app) },
         SheetAction(context.getString(R.string.action_remove_from_folder)) { vm.removeFromDrawerFolder(folderId, app.key) },
-    ) else listOf(
+    ) else listOfNotNull(
         SheetAction(context.getString(R.string.action_remove_from_folder)) { vm.removeFromDrawerFolder(folderId, app.key) },
         SheetAction(context.getString(R.string.action_add_to_desktop)) { context.toast(vm.addToDesktop(app)) },
         SheetAction(context.getString(R.string.action_hide)) { vm.hideApp(app) },
         SheetAction(context.getString(R.string.action_app_info)) { vm.openAppInfo(app) },
-        SheetAction(context.getString(R.string.action_uninstall)) { vm.uninstall(app) },
+        SheetAction(context.getString(R.string.action_uninstall)) { vm.uninstall(app) }.takeUnless { vm.isSelf(app) },
     ),
 )
 

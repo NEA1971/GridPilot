@@ -385,12 +385,12 @@ private fun placedMenu(vm: LauncherViewModel, p: Placed, app: AppEntry?, context
     } else {
         SheetSpec(
             title = app.label,
-            actions = listOf(
+            actions = listOfNotNull(
                 SheetAction(
                     context.getString(if (p.inDock) R.string.action_remove_from_dock else R.string.action_remove_from_desktop)
                 ) { vm.removePlaced(p) },
                 SheetAction(context.getString(R.string.action_app_info)) { vm.openAppInfo(app) },
-                SheetAction(context.getString(R.string.action_uninstall)) { vm.uninstall(app) },
+                SheetAction(context.getString(R.string.action_uninstall)) { vm.uninstall(app) }.takeUnless { vm.isSelf(app) },
             ),
         )
     }

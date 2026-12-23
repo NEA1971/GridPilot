@@ -1,0 +1,1 @@
+- GridPilot erscheint jetzt im App-Drawer; Antippen öffnet die GridPilot-Einstellungen. Das Symbol lässt sich auch auf Desktop, Dock und in Ordner legen.

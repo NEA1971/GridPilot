@@ -384,7 +384,19 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         savePlaced(list)
     }
 
-    fun launch(app: AppEntry): String? = repo.launch(app)
+    /** Ist das GridPilot selbst? */
+    fun isSelf(app: AppEntry): Boolean = app.packageName == BuildConfig.APPLICATION_ID
+
+    /** Startet eine App; GridPilot selbst öffnet stattdessen seine Einstellungen. */
+    fun launch(app: AppEntry): String? {
+        if (!isSelf(app)) return repo.launch(app)
+        closeFolder()
+        openDrawerFolderId = null
+        drawerOpen = false
+        settingsOpen = true
+        return null
+    }
+
     fun openAppInfo(app: AppEntry) = repo.openAppInfo(app)
     fun uninstall(app: AppEntry) = repo.uninstall(app)
 
